@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>For Ayantika ✨</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Great+Vibes&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-gradient: linear-gradient(135deg, #fff5f7 0%, #fde2e8 50%, #fceef5 100%);
+      --card-bg: rgba(255, 255, 255, 0.85);
+      --primary: #d65a7a;
+      --primary-dark: #b33f5e;
+      --gold: #c99768;
+      --text-dark: #4a2e36;
+      --text-soft: #7a5560;
+      --shadow: 0 20px 50px rgba(214, 90, 122, 0.15);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      background: var(--bg-gradient);
+      font-family: 'Poppins', sans-serif;
+      color: var(--text-dark);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow-x: hidden;
+      position: relative;
+      padding: 20px;
+    }
+
+    .floating-bg {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .floating-item {
+      position: absolute;
+      bottom: -40px;
+      color: rgba(214, 90, 122, 0.28);
+      animation: floatUp linear infinite;
+      user-select: none;
+    }
+
+    @keyframes floatUp {
+      0% { transform: translateY(0) rotate(0deg) scale(0.8); opacity: 0; }
+      15% { opacity: 0.9; }
+      85% { opacity: 0.7; }
+      100% { transform: translateY(-110vh) rotate(360deg) scale(1.2); opacity: 0; }
+    }
+
+    .beating-heart {
+      font-size: 3.2rem;
+      line-height: 1;
+      display: inline-block;
+      animation: heartbeat 1.2s ease-in-out infinite;
+      margin-bottom: -6px;
+    }
+
+    @keyframes heartbeat {
+      0%, 100% { transform: scale(1); }
+      14% { transform: scale(1.22); }
+      28% { transform: scale(1); }
+      42% { transform: scale(1.18); }
+      70% { transform: scale(1); }
+    }
+
+    .container {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 680px;
+      min-height: 540px;
+      background: var(--card-bg);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      border-radius: 28px;
+      box-shadow: var(--shadow);
+      padding: 40px 32px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .page {
+      display: none;
+      width: 100%;
+      animation: fadeIn 0.8s ease forwards;
+    }
+
+    .page.active {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(18px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .script-title {
+      font-family: 'Great Vibes', cursive;
+      font-size: 3.4rem;
+      color: var(--primary);
+      line-height: 1.2;
+    }
+
+    .quote-top,
+    .quote-bottom {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 1.35rem;
+      color: var(--primary-dark);
+      max-width: 90%;
+      line-height: 1.5;
+    }
+
+    .description {
+      font-size: 0.98rem;
+      color: var(--text-soft);
+      line-height: 1.7;
+      max-width: 92%;
+    }
+
+    .divider {
+      width: 60px;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+      margin: 4px auto;
+    }
+
+    .photo-frame {
+      position: relative;
+      width: 260px;
+      height: 320px;
+      border-radius: 20px;
+      padding: 8px;
+      background: #fff;
+      box-shadow: 0 12px 30px rgba(74, 46, 54, 0.14);
+      border: 2px solid #f4c6d2;
+      transition: transform 0.35s ease, box-shadow 0.35s ease;
+      overflow: hidden;
+    }
+
+    .photo-frame:hover {
+      transform: translateY(-4px) scale(1.02);
+      box-shadow: 0 16px 36px rgba(214, 90, 122, 0.25);
+    }
+
+    .photo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 14px;
+      display: block;
+    }
+
+    .nav-buttons {
+      display: flex;
+      gap: 14px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-top: 8px;
+    }
+
+    .btn {
+      padding: 12px 28px;
+      border: none;
+      border-radius: 999px;
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary), #e57a95);
+      color: #fff;
+      box-shadow: 0 8px 20px rgba(214, 90, 122, 0.3);
+    }
+
+    .btn-primary:hover {
+      background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+      transform: translateY(-2px);
+      box-shadow: 0 12px 24px rgba(214, 90, 122, 0.4);
+    }
+
+    .btn-secondary {
+      background: #fff;
+      color: var(--primary);
+      border: 1.5px solid #f0b8c6;
+    }
+
+    .btn-secondary:hover {
+      background: #fff2f5;
+      transform: translateY(-2px);
+    }
+
+    .dots {
+      display: flex;
+      gap: 8px;
+      margin-top: 18px;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #ecc2cd;
+      transition: all 0.3s ease;
+    }
+
+    .dot.active {
+      width: 24px;
+      border-radius: 999px;
+      background: var(--primary);
+    }
+
+    .celebration-msg {
+      display: none;
+      margin-top: 16px;
+      padding: 20px;
+      border-radius: 18px;
+      background: #fff2f6;
+      border: 1px solid #f4c6d2;
+      animation: fadeIn 0.6s ease forwards;
+    }
+
+    .celebration-msg h3 {
+      font-family: 'Great Vibes', cursive;
+      font-size: 2.2rem;
+      color: var(--primary);
+      margin-bottom: 6px;
+    }
+
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 10;
+    }
+
+    @media (max-width: 520px) {
+      .container { padding: 28px 20px; }
+      .script-title { font-size: 2.7rem; }
+      .photo-frame { width: 220px; height: 270px; }
+      .quote-top, .quote-bottom { font-size: 1.18rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="floating-bg" id="floatingBg"></div>
+  <canvas id="confetti-canvas"></canvas>
+
+  <div class="container">
+
+    <!-- PAGE 1: WELCOME -->
+    <div class="page active" id="page1">
+      <div class="beating-heart">❤️</div>
+      <div class="divider"></div>
+      <h1 class="script-title">Hey, Ayantika ✨</h1>
+      <p class="description">
+        I made something small and special just for you. Every little moment with you
+        feels like magic, and before I ask you one very important question, I want to
+        remind you how deeply you mean to me.
+      </p>
+      <div class="quote-bottom">
+        "In a world full of temporary things, you are a perpetual feeling."
+      </div>
+      <div class="nav-buttons">
+        <button class="btn btn-primary" onclick="goToPage(2)">Begin Our Journey →</button>
+      </div>
+    </div>
+
+    <!-- PAGE 2: PHOTO 1 (108 Shiv Temple) -->
+    <div class="page" id="page2">
+      <div class="quote-top">
+        "Your smile is my favorite sunrise, turning even my quietest days into something bright."
+      </div>
+
+      <div class="photo-frame">
+        <img src="1000389955.jpg" alt="At 108 Shiv Temple">
+      </div>
+
+      <p class="description">
+        From our very first day at Kalna Ghat on December 6th and our visit to the 108 Shiv Temple, our vibes have naturally clicked; let’s build the rest together. Always stay happy and keep smiling.
+      </p>
+
+      <div class="quote-bottom">
+        "If I had a flower for every time you made me smile, I could walk through my garden forever."
+      </div>
+
+      <div class="nav-buttons">
+        <button class="btn btn-secondary" onclick="goToPage(1)">← Back</button>
+        <button class="btn btn-primary" onclick="goToPage(3)">Next →</button>
+      </div>
+    </div>
+
+    <!-- PAGE 3: PHOTO 2 (Prinsep Ghat) -->
+    <div class="page" id="page3">
+      <div class="quote-top">
+        "You are not just someone I love—you are the peace my heart had been searching for."
+      </div>
+
+      <div class="photo-frame">
+        <img src="1000395209.jpg" alt="At Prinsep Ghat">
+      </div>
+
+      <p class="description">
+        On your second day to Kolkata, visiting Prinsep Ghat gave me one of my favorite moments—laughing, sharing stories, and creating a memory I will always treasure.
+      </p>
+
+      <div class="quote-bottom">
+        "I fell in love with the way you touched my soul without ever using your hands."
+      </div>
+
+      <div class="nav-buttons">
+        <button class="btn btn-secondary" onclick="goToPage(2)">← Back</button>
+        <button class="btn btn-primary" onclick="goToPage(4)">Next →</button>
+      </div>
+    </div>
+
+    <!-- PAGE 4: PHOTO 3 (Maidan) -->
+    <div class="page" id="page4">
+      <div class="quote-top">
+        "Every love story is beautiful, but I want to make it our favorite."
+      </div>
+
+      <div class="photo-frame">
+        <img src="1000397090.jpg" alt="At the Maidan">
+      </div>
+
+      <p class="description">
+        The very next day, from shopping to visiting the Maidan, you made my day all over again, no matter where life takes us, there is nowhere else I would rather be than right by your side. You mean the entire world to me, and I can't imagine my tomorrow without you.
+      </p>
+
+      <div class="quote-bottom">
+        "I look at you and see the rest of my life in front of my eyes."
+      </div>
+
+      <div class="nav-buttons">
+        <button class="btn btn-secondary" onclick="goToPage(3)">← Back</button>
+        <button class="btn btn-primary" onclick="goToPage(5)">One Last Question →</button>
+      </div>
+    </div>
+
+    <!-- PAGE 5: THE PROPOSAL -->
+    <div class="page" id="page5">
+      <div class="quote-top">
+        "So here I am, with all my heart..."
+      </div>
+      <h1 class="script-title">Will You Be Mine Forever?</h1>
+      <p class="description">
+        Ayantika, thank you for being you and for filling my life with love.
+        I want to laugh with you, grow with you, and hold your hand through every season of life.
+      </p>
+
+      <div class="nav-buttons" id="proposalButtons">
+        <button class="btn btn-primary" onclick="celebrate()">Yes! ❤️</button>
+        <button class="btn btn-primary" onclick="celebrate()">Forever &amp; Always! ✨</button>
+      </div>
+
+      <div class="celebration-msg" id="celebrationMsg">
+        <h3>She Said Yes! 💖</h3>
+        <p class="description">
+          You just made me the happiest person alive. Here's to us, to our forever,
+          and to a lifetime of memories together. I love you so much!
+        </p>
+      </div>
+
+      <div class="nav-buttons">
+        <button class="btn btn-secondary" onclick="goToPage(4)">← Back</button>
+      </div>
+    </div>
+
+    <div class="dots" id="dots">
+      <div class="dot active"></div>
+      <div class="dot"></div>
+      <div class="dot"></div>
+      <div class="dot"></div>
+      <div class="dot"></div>
+    </div>
+
+  </div>
+
+  <script>
+    function goToPage(pageNumber) {
+      document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+      document.getElementById('page' + pageNumber).classList.add('active');
+      document.querySelectorAll('.dot').forEach((dot, idx) => {
+        dot.classList.toggle('active', idx === pageNumber - 1);
+      });
+    }
+
+    const floatingBg = document.getElementById('floatingBg');
+    const symbols = ['♥', '♡', '✦', '❀'];
+    for (let i = 0; i < 24; i++) {
+      const el = document.createElement('span');
+      el.className = 'floating-item';
+      el.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+      el.style.left = Math.random() * 100 + 'vw';
+      el.style.fontSize = (12 + Math.random() * 20) + 'px';
+      el.style.animationDuration = (8 + Math.random() * 10) + 's';
+      el.style.animationDelay = (Math.random() * 8) + 's';
+      floatingBg.appendChild(el);
+    }
+
+    function celebrate() {
+      document.getElementById('proposalButtons').style.display = 'none';
+      document.getElementById('celebrationMsg').style.display = 'block';
+      launchConfetti();
+    }
+
+    const canvas = document.getElementById('confetti-canvas');
+    const ctx = canvas.getContext('2d');
+    let confettiPieces = [];
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+
+    function launchConfetti() {
+      const colors = ['#d65a7a', '#f4a6b8', '#c99768', '#ffd1dc', '#ff6b81', '#ffffff'];
+      confettiPieces = [];
+      for (let i = 0; i < 150; i++) {
+        confettiPieces.push({
+          x: Math.random() * canvas.width,
+          y: Math.random() * -canvas.height,
+          w: 6 + Math.random() * 8,
+          h: 6 + Math.random() * 8,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          vy: 2.5 + Math.random() * 4,
+          vx: (Math.random() - 0.5) * 2.5,
+          rot: Math.random() * 360,
+          vrot: (Math.random() - 0.5) * 6
+        });
+      }
+      animateConfetti();
+    }
+
+    function animateConfetti() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      let active = false;
+      confettiPieces.forEach(p => {
+        p.y += p.vy;
+        p.x += p.vx;
+        p.rot += p.vrot;
+        if (p.y < canvas.height + 20) active = true;
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.rotate(p.rot * Math.PI / 180);
+        ctx.fillStyle = p.color;
+        ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+        ctx.restore();
+      });
+      if (active) requestAnimationFrame(animateConfetti);
+    }
+  </script>
+</body>
+</html>
